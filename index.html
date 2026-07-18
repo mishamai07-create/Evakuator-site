@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Эвакуатор Георгиевск — 24/7, приедем за 20 минут</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: dark;
+    --night:#0E141F; --panel:#171F2C; --line:#26303F;
+    --paper:#F2F4F7; --orange:#FF6B2C; --muted:#8E9AAB;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;background:#0E141F}
+  body{background:var(--night);color:var(--paper);font-family:'Rubik',sans-serif;font-size:16px;line-height:1.6;padding-bottom:84px}
+  .wrap{max-width:640px;margin:0 auto;padding:0 22px}
+  h1,h2{font-family:'Bebas Neue',sans-serif;letter-spacing:.05em;font-weight:400}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+  /* дорожная разметка */
+  .road{height:10px;background:var(--night);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .road::after{content:"";position:absolute;top:4px;left:0;right:0;height:2px;
+    background:repeating-linear-gradient(90deg,var(--orange) 0 26px,transparent 26px 52px);
+    animation:roadmove 1.4s linear infinite}
+  @keyframes roadmove{to{transform:translateX(-52px)}}
+
+  .top{position:sticky;top:0;z-index:20;background:rgba(14,20,31,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .logo{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:.05em;white-space:nowrap}
+  .logo span{color:var(--orange)}
+  .badge247{font-size:11px;font-weight:800;letter-spacing:.08em;color:#0E141F;background:var(--orange);border-radius:4px;padding:5px 9px;white-space:nowrap;flex-shrink:0;margin-left:10px}
+
+  .hero{padding:44px 0 40px;text-align:center;border-bottom:1px solid var(--line);
+    background:radial-gradient(ellipse 100% 65% at 50% 0%,rgba(255,107,44,.12),transparent)}
+  .eyebrow{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);margin-bottom:12px;font-weight:700}
+  h1{font-size:clamp(46px,12.5vw,72px);line-height:.95}
+  h1 span{color:var(--orange)}
+  .hero .tag{color:var(--muted);margin:14px auto 26px;max-width:42ch}
+
+  .bigcall{display:block;background:var(--orange);color:#12100D;border-radius:16px;padding:22px 20px 18px;margin:0 auto 14px;max-width:420px;
+    box-shadow:0 0 0 0 rgba(255,107,44,.5);animation:pulse 2s ease-out infinite}
+  .bigcall b{display:block;font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.05em;line-height:1}
+  .bigcall span{display:block;font-size:20px;font-weight:800;margin-top:6px;letter-spacing:.02em}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,107,44,.45)}70%{box-shadow:0 0 0 22px rgba(255,107,44,0)}100%{box-shadow:0 0 0 0 rgba(255,107,44,0)}}
+  .hero small{color:var(--muted);font-size:13px}
+
+  .counters{display:flex;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:26px;text-align:center}
+  .counters div{flex:1;background:var(--panel);padding:18px 6px}
+  .counters b{display:block;font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--orange);line-height:1.05}
+  .counters span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+  section{padding:42px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:32px}
+  .rule{width:52px;height:3px;background:var(--orange);margin:10px 0 24px}
+
+  .steps{counter-reset:step}
+  .step{display:flex;gap:16px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:12px}
+  .step .n{counter-increment:step;flex-shrink:0;width:44px;height:44px;border-radius:50%;background:var(--orange);color:#12100D;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:24px}
+  .step .n::before{content:counter(step)}
+  .step b{display:block;margin-bottom:4px;font-size:16px}
+  .step p{font-size:13.5px;color:var(--muted)}
+
+  .menu{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 20px}
+  .menu li{list-style:none;display:flex;align-items:baseline;gap:10px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .menu li:last-child{border-bottom:none}
+  .menu .dots{flex:1;border-bottom:2px dotted #33404f;transform:translateY(-4px)}
+  .menu .val{color:var(--orange);white-space:nowrap;font-weight:700;font-size:15px}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 16px}
+  .card h3{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.05em;margin-bottom:6px;color:var(--orange)}
+  .card p{font-size:13px;color:var(--muted);line-height:1.55}
+
+  .rev{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+  .rev p{font-size:14.5px;margin-bottom:8px}
+  .rev small{font-size:12px;color:var(--muted)}
+
+  .info li{list-style:none;display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .info li:last-child{border-bottom:none}
+  .info .k{color:var(--muted);min-width:92px;font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;padding-top:4px;font-weight:600}
+
+  footer{padding:28px 0 32px;text-align:center;color:var(--muted);font-size:12px}
+
+  .callbar{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(14,20,31,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .callbar .inner{max-width:640px;margin:0 auto;display:flex;gap:10px}
+  .callbar a{flex:1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;letter-spacing:.02em;padding:16px 6px;border-radius:10px;white-space:nowrap}
+  .cb-main{background:var(--orange);color:#12100D}
+  .cb-wa{background:#2AA35C;color:#fff}
+
+  /* появление при скролле */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.on{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .bigcall{animation:none}
+    .road::after{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="logo">ЭВАКУАТОР <span>ГЕОРГИЕВСК</span></div>
+    <div class="badge247">24 / 7</div>
+  </div>
+</div>
+<div class="road"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Круглосуточно · Георгиевск и район</div>
+    <h1>МАШИНА ВСТАЛА?<br><span>МЫ УЖЕ ЕДЕМ</span></h1>
+    <p class="tag">Эвакуатор со сдвижной платформой — заберём даже низкий автомобиль, аккуратно и без повреждений. Ночью приезжаем так же быстро, как днём.</p>
+
+    <a class="bigcall" href="tel:+79283651331">
+      <b>ВЫЗВАТЬ ЭВАКУАТОР</b>
+      <span>+7 928 365-13-31</span>
+    </a>
+    <small>Один тап — и вы уже говорите с водителем</small>
+
+    <div class="counters">
+      <div><b data-count="5.0">0</b><span>рейтинг</span></div>
+      <div><b data-count="33">0</b><span>отзыва</span></div>
+      <div><b data-count="20">0</b><span>минут — и на месте</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap reveal">
+    <h2>Как это работает</h2>
+    <div class="rule"></div>
+    <div class="steps">
+      <div class="step"><div class="n"></div><div><b>Звоните</b><p>В любое время — телефон отвечает и ночью. Говорите, где вы и что с машиной.</p></div></div>
+      <div class="step"><div class="n"></div><div><b>Выезжаем сразу</b><p>По Георгиевску — обычно на месте в течение 20 минут.</p></div></div>
+      <div class="step"><div class="n"></div><div><b>Грузим аккуратно</b><p>Сдвижная платформа, мягкие крепления — без единой царапины. Довезём куда скажете.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <h2>Цены</h2>
+    <div class="rule"></div>
+    <ul class="menu">
+      <li><span>Легковой автомобиль по городу</span><span class="dots"></span><span class="val">от 2 000 ₽</span></li>
+      <li><span>Низкий / спортивный авто</span><span class="dots"></span><span class="val">от 2 500 ₽</span></li>
+      <li><span>Кроссовер, минивэн</span><span class="dots"></span><span class="val">от 2 500 ₽</span></li>
+      <li><span>Мотоцикл</span><span class="dots"></span><span class="val">от 1 500 ₽</span></li>
+      <li><span>Межгород</span><span class="dots"></span><span class="val">от 30 ₽/км</span></li>
+    </ul>
+    <p style="color:var(--muted);font-size:13px;margin-top:12px">Цены в макете ориентировочные — поставим ваши точные.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <h2>Почему звонят нам</h2>
+    <div class="rule"></div>
+    <div class="grid">
+      <div class="card"><h3>Ночью — тоже едем</h3><p>Работаем круглосуточно без выходных. Ночной вызов — не проблема.</p></div>
+      <div class="card"><h3>Сдвижная платформа</h3><p>Погрузим низкий или спортивный авто без риска для бампера.</p></div>
+      <div class="card"><h3>Без повреждений</h3><p>Аккуратная погрузка и крепление — машина доедет в том виде, в каком встала.</p></div>
+      <div class="card"><h3>Честная цена</h3><p>Стоимость называем сразу по телефону — в дороге она не вырастет.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <h2>Отзывы</h2>
+    <div class="rule"></div>
+    <div class="rev">
+      <p>Машина сломалась в самый неподходящий момент — эвакуатор был через двадцать минут. Быстро, чётко, без лишних вопросов. Настоящее спасение!</p>
+      <small>★★★★★ · из карт</small>
+    </div>
+    <div class="rev">
+      <p>Нужно было перевезти низкую машину — как хорошо, что тут сдвижная платформа. Погрузили бережно, без единого повреждения. Водитель — профессионал.</p>
+      <small>★★★★★ · из карт</small>
+    </div>
+    <div class="rev">
+      <p>Заглохла ночью на дороге, с маленькими детьми. Позвонила — приехали сразу, довезли по хорошей цене. Спасибо Юрию!</p>
+      <small>★★★★★ · из карт</small>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <h2>Контакты</h2>
+    <div class="rule"></div>
+    <ul class="info">
+      <li><span class="k">Телефон</span><a href="tel:+79283651331" style="color:var(--orange);font-weight:700">+7 928 365-13-31</a></li>
+      <li><span class="k">Режим</span><span>Круглосуточно, без выходных</span></li>
+      <li><span class="k">Зона</span><span>Георгиевск, район, межгород по договорённости</span></li>
+      <li><span class="k">База</span><span>Георгиевск, ул. Мира, 13б</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  Эвакуатор Георгиевск · 24/7 · Макет сайта
+</footer>
+
+<div class="callbar">
+  <div class="inner">
+    <a class="cb-main" href="tel:+79283651331">🚨 Вызвать эвакуатор</a>
+    <a class="cb-wa" href="https://wa.me/79283651331">WhatsApp</a>
+  </div>
+</div>
+
+<script>
+// появление блоков при скролле
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }
+}), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// анимированные счётчики
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, target = parseFloat(el.dataset.count), dec = el.dataset.count.includes('.') ? 1 : 0;
+  const t0 = performance.now(), dur = 1200;
+  const tick = now => {
+    const p = Math.min((now - t0)/dur, 1), v = target * (1 - Math.pow(1-p, 3));
+    el.textContent = v.toFixed(dec);
+    if (p < 1) requestAnimationFrame(tick); else el.textContent = target.toFixed(dec);
+  };
+  requestAnimationFrame(tick);
+  cio.unobserve(el);
+}), {threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+</script>
+
+</body>
+</html>
